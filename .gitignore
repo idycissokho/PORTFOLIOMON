@@ -1,0 +1,48 @@
+
+node_modules/
+
+# Build
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Uploads (fichiers utilisateurs)
+uploads/avatars/*
+uploads/cvs/*
+uploads/projects/*
+!uploads/avatars/.gitkeep
+!uploads/cvs/.gitkeep
+!uploads/projects/.gitkeep
+
+# Prisma
+prisma/migrations/dev.db
+prisma/migrations/dev.db-journal
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# Coverage
+coverage/
+
+# Qodo
+.qodo/

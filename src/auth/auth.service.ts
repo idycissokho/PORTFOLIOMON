@@ -69,6 +69,38 @@ export class AuthService {
     return tokens;
   }
 
+  async googleLogin(googleUser: { email: string; firstName: string; lastName: string; avatar?: string }) {
+    let user = await this.prisma.user.findUnique({ where: { email: googleUser.email } });
+
+    if (!user) {
+      const slug = await this.generateUniqueSlug(googleUser.firstName, googleUser.lastName);
+      user = await this.prisma.user.create({
+        data: {
+          email: googleUser.email,
+          password: await bcrypt.hash(slug + Date.now(), 10),
+          slug,
+          profile: {
+            create: {
+              firstName: googleUser.firstName,
+              lastName: googleUser.lastName,
+              avatarUrl: googleUser.avatar ?? null,
+            },
+          },
+        },
+      });
+    }
+
+    if (!user.isActive) throw new UnauthorizedException('Account disabled');
+
+    const tokens = await this.generateTokens(user.id, user.email);
+    await this.saveRefreshToken(user.id, tokens.refreshToken);
+
+    return {
+      user: { id: user.id, email: user.email, slug: user.slug, role: user.role },
+      ...tokens,
+    };
+  }
+
   async logout(userId: string) {
     await this.prisma.user.update({
       where: { id: userId },

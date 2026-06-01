@@ -16,6 +16,7 @@ import { SkillsModule } from './skills/skills.module';
 import { ProjectsModule } from './projects/projects.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { PublicPortfolioModule } from './public-portfolio/public-portfolio.module';
+import { CvModule } from './cv/cv.module';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { PublicPortfolioModule } from './public-portfolio/public-portfolio.modul
     ProjectsModule,
     UploadsModule,
     PublicPortfolioModule,
+    CvModule,
   ],
 })
 export class AppModule {}

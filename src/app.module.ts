@@ -16,6 +16,7 @@ import { SkillsModule } from './skills/skills.module';
 import { ProjectsModule } from './projects/projects.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { PublicPortfolioModule } from './public-portfolio/public-portfolio.module';
+import { ThemesModule } from './themes/themes.module';
 import { CvModule } from './cv/cv.module';
 
 @Module({
@@ -36,6 +37,7 @@ import { CvModule } from './cv/cv.module';
     ProjectsModule,
     UploadsModule,
     PublicPortfolioModule,
+    ThemesModule,
     CvModule,
   ],
 })

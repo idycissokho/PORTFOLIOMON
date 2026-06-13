@@ -58,7 +58,7 @@ export class AuthService {
     await this.saveRefreshToken(user.id, tokens.refreshToken);
 
     return {
-      user: { id: user.id, email: user.email, slug: user.slug, role: user.role },
+      user: { email: user.email, slug: user.slug },
       ...tokens,
     };
   }
